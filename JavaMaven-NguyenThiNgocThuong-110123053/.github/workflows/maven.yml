@@ -1,0 +1,25 @@
+name: Java CI với Maven
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Bước 1 - Kiểm tra mã nguồn (Checkout code)
+      uses: actions/checkout@v4
+
+    - name: Bước 2 - Thiết lập môi trường Java JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+
+    - name: Bước 3 - Biên dịch và Chạy Unit Test tự động với Maven
+      run: mvn -B test
